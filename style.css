@@ -1,28 +1,43 @@
 body {
   text-align: center;
   font-family: Arial;
+  background: #f5f7fb;
+}
+
+h1 {
+  margin-bottom: 20px;
 }
 
 #game-board {
   display: grid;
   grid-template-columns: repeat(4, 100px);
-  gap: 10px;
+  gap: 12px;
   justify-content: center;
 }
 
 .card {
   width: 100px;
   height: 100px;
-  background: #444;
-  color: white;
-  font-size: 30px;
+  background: linear-gradient(135deg, #1572D3, #7EB0FB);
+  border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
 }
 
 .card.flipped {
   background: #fff;
-  color: black;
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }

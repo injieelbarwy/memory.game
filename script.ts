@@ -5,10 +5,25 @@ type Card = {
   isMatched: boolean;
 };
 
-const values = ["A", "B", "C", "D"];
-let cards: Card[] = [];
+const values = [
+  "assets/harry potter.webp",
+  "assets/orange.avif",
+  "assets/red apple.webp",
+  "assets/green apple.webp",
+  "assets/grap.webp",
+  "assets/cat side eye.webp",
+  "assets/cute cat.webp",
+  "assets/snake.avif",
+  "assets/boy.png",
+  "assets/duck.webp",
+];
 
-// duplicate + shuffle
+let cards: Card[] = [];
+let flippedCards: Card[] = [];
+
+const board = document.getElementById("game-board")!;
+
+
 function initGame() {
   const duplicated = [...values, ...values];
 
@@ -24,9 +39,6 @@ function initGame() {
   render();
 }
 
-const board = document.getElementById("game-board")!;
-
-let flippedCards: Card[] = [];
 
 function render() {
   board.innerHTML = "";
@@ -37,7 +49,11 @@ function render() {
 
     if (card.isFlipped || card.isMatched) {
       div.classList.add("flipped");
-      div.textContent = card.value;
+
+      const img = document.createElement("img");
+      img.src = card.value;
+
+      div.appendChild(img);
     }
 
     div.addEventListener("click", () => handleClick(card.id));
@@ -45,6 +61,7 @@ function render() {
     board.appendChild(div);
   });
 }
+
 
 function handleClick(id: number) {
   const card = cards.find(c => c.id === id)!;
@@ -60,6 +77,7 @@ function handleClick(id: number) {
 
   render();
 }
+
 
 function checkMatch() {
   const [c1, c2] = flippedCards;

@@ -1,7 +1,20 @@
 "use strict";
-const values = ["A", "B", "C", "D"];
+const values = [
+    "assets/harry potter.webp",
+    "assets/orange.avif",
+    "assets/red apple.webp",
+    "assets/green apple.webp",
+    "assets/grap.webp",
+    "assets/cat side eye.webp",
+    "assets/cute cat.webp",
+    "assets/snake.avif",
+    "assets/boy.png",
+    "assets/duck.webp",
+];
 let cards = [];
-// duplicate + shuffle
+let flippedCards = [];
+const board = document.getElementById("game-board");
+// 🧠 Initialize Game
 function initGame() {
     const duplicated = [...values, ...values];
     cards = duplicated
@@ -14,8 +27,7 @@ function initGame() {
         .sort(() => Math.random() - 0.5);
     render();
 }
-const board = document.getElementById("game-board");
-let flippedCards = [];
+// 🎨 Render Cards
 function render() {
     board.innerHTML = "";
     cards.forEach(card => {
@@ -23,12 +35,15 @@ function render() {
         div.className = "card";
         if (card.isFlipped || card.isMatched) {
             div.classList.add("flipped");
-            div.textContent = card.value;
+            const img = document.createElement("img");
+            img.src = card.value;
+            div.appendChild(img);
         }
         div.addEventListener("click", () => handleClick(card.id));
         board.appendChild(div);
     });
 }
+// 🖱️ Handle Click
 function handleClick(id) {
     const card = cards.find(c => c.id === id);
     if (card.isFlipped || card.isMatched || flippedCards.length === 2)
@@ -40,6 +55,7 @@ function handleClick(id) {
     }
     render();
 }
+// ✅ Check Match
 function checkMatch() {
     const [c1, c2] = flippedCards;
     if (c1.value === c2.value) {
@@ -56,4 +72,5 @@ function checkMatch() {
         }, 800);
     }
 }
+// 🚀 Start Game
 initGame();
