@@ -14,7 +14,7 @@ const values = [
 let cards = [];
 let flippedCards = [];
 const board = document.getElementById("game-board");
-// 🧠 Initialize Game
+
 function initGame() {
     const duplicated = [...values, ...values];
     cards = duplicated
@@ -27,7 +27,7 @@ function initGame() {
         .sort(() => Math.random() - 0.5);
     render();
 }
-// 🎨 Render Cards
+
 function render() {
     board.innerHTML = "";
     cards.forEach(card => {
@@ -43,7 +43,7 @@ function render() {
         board.appendChild(div);
     });
 }
-// 🖱️ Handle Click
+
 function handleClick(id) {
     const card = cards.find(c => c.id === id);
     if (card.isFlipped || card.isMatched || flippedCards.length === 2)
@@ -55,7 +55,7 @@ function handleClick(id) {
     }
     render();
 }
-// ✅ Check Match
+
 function checkMatch() {
     const [c1, c2] = flippedCards;
     if (c1.value === c2.value) {
@@ -72,5 +72,5 @@ function checkMatch() {
         }, 800);
     }
 }
-// 🚀 Start Game
+
 initGame();
